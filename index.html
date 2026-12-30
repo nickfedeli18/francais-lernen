@@ -506,6 +506,7 @@ nav#nav button:active, .seg button:active, .b:active:not(:disabled) {
 /* True 3D Flashcard Flip */
 .flip-scene {
   perspective: 1200px;
+  animation: cardIn 0.32s var(--ease-spring) both;
 }
 
 .flip-card {
@@ -513,8 +514,7 @@ nav#nav button:active, .seg button:active, .b:active:not(:disabled) {
   width: 100%;
   min-height: 290px;
   transform-style: preserve-3d;
-  transition: transform 0.58s var(--ease-spring);
-  animation: cardIn 0.32s var(--ease-spring) both;
+  transition: transform 0.56s var(--ease-spring);
 }
 
 .flip-card.flipped {
@@ -541,6 +541,7 @@ nav#nav button:active, .seg button:active, .b:active:not(:disabled) {
 
 .flip-face.front {
   cursor: pointer;
+  z-index: 2;
 }
 .flip-face.front:hover {
   box-shadow: var(--sh-hover);
@@ -553,15 +554,20 @@ nav#nav button:active, .seg button:active, .b:active:not(:disabled) {
   transform: rotateY(180deg);
   justify-content: space-between;
   background: linear-gradient(180deg, var(--card) 0%, var(--bg) 100%);
+  z-index: 1;
+  pointer-events: none;
 }
 
 .flip-card.flipped .flip-face.front {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  z-index: 1;
 }
 .flip-card.flipped .flip-face.back {
   position: relative;
+  z-index: 2;
+  pointer-events: auto;
 }
 
 .big {
